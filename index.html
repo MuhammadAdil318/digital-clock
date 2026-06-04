@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODERN CLOCK // Premium Digital Clock</title>
+    <!-- Google Fonts: Orbitron for digital numbers, Inter for UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-cyberpunk">
+    <!-- Ambient Background Animation Blobs -->
+    <div class="ambient-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-compass-drafting"></i></span>
+                <span class="logo-text">MODERN CLOCK</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" id="nav-clock" data-tab="clock">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Clock</span>
+                </button>
+                <button class="nav-item" id="nav-world" data-tab="world">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>World Clock</span>
+                </button>
+                <button class="nav-item" id="nav-alarm" data-tab="alarm">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Alarms</span>
+                </button>
+                <button class="nav-item" id="nav-timer" data-tab="timer">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <span>Stopwatch / Timer</span>
+                </button>
+                <button class="nav-item" id="nav-settings" data-tab="settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p class="brand-ver">v1.1.0</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Status -->
+            <header class="app-header">
+                <div class="header-title">
+                    <h1 id="view-title">Digital Clock</h1>
+                    <p class="subtitle" id="view-subtitle">Live time, date, and calendar status</p>
+                </div>
+                <div class="quick-status">
+                    <div class="status-indicator">
+                        <span class="pulse-dot"></span>
+                        <span id="quick-timezone">Local Time</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- TAB 1: Main Clock Dashboard -->
+            <section class="tab-panel active" id="panel-clock">
+                <div class="clock-display-container">
+                    <!-- Glow Ring Background -->
+                    <div class="clock-glow-ring">
+                        <svg class="ring-svg" viewBox="0 0 200 200">
+                            <circle class="ring-bg" cx="100" cy="100" r="90" />
+                            <circle class="ring-progress" id="seconds-ring" cx="100" cy="100" r="90" />
+                        </svg>
+                    </div>
+
+                    <!-- Clock Face Glass Card -->
+                    <div class="clock-card">
+                        <!-- Format toggles top right of card -->
+                        <div class="clock-options">
+                            <span class="option-badge" id="ampm-indicator">AM</span>
+                            <span class="option-badge" id="format-indicator">12H</span>
+                        </div>
+
+                        <!-- Time Output -->
+                        <div class="time-wrapper">
+                            <div class="time-digits" id="clock-time">
+                                <span class="digit-group" id="hours">12</span>
+                                <span class="digit-separator">:</span>
+                                <span class="digit-group" id="minutes">45</span>
+                                <span class="digit-separator">:</span>
+                                <span class="digit-group" id="seconds">30</span>
+                            </div>
+                            <div class="milliseconds-group" id="clock-ms">.845</div>
+                        </div>
+
+                        <!-- Date & Location Footer -->
+                        <div class="clock-footer">
+                            <div class="date-container">
+                                <span class="calendar-icon"><i class="fa-regular fa-calendar-days"></i></span>
+                                <span class="date-text" id="clock-date">Wednesday, June 3, 2026</span>
+                            </div>
+                            <div class="weekday-badges" id="weekday-container">
+                                <span class="day-badge" data-day="0">SU</span>
+                                <span class="day-badge" data-day="1">MO</span>
+                                <span class="day-badge" data-day="2">TU</span>
+                                <span class="day-badge" data-day="3">WE</span>
+                                <span class="day-badge" data-day="4">TH</span>
+                                <span class="day-badge" data-day="5">FR</span>
+                                <span class="day-badge" data-day="6">SA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clock Features Quick Panel -->
+                <div class="quick-panels-grid">
+                    <div class="glass-card compact-card">
+                        <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="card-info">
+                            <h4>Session Active</h4>
+                            <p id="session-duration">Running for: 00:00:00</p>
+                        </div>
+                    </div>
+                    <div class="glass-card compact-card">
+                        <div class="card-icon"><i class="fa-solid fa-moon"></i></div>
+                        <div class="card-info">
+                            <h4>Upcoming Alarm</h4>
+                            <p id="quick-alarm-status">None scheduled</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: World Clock -->
+            <section class="tab-panel" id="panel-world">
+                <div class="section-intro">
+                    <h2>World Timezones</h2>
+                    <p>Keep track of multiple cities and timezones globally.</p>
+                </div>
+                
+                <div class="world-clock-grid" id="world-clocks-container">
+                    <!-- Dynamic timezone cards will go here -->
+                </div>
+
+                <div class="add-timezone-section glass-card">
+                    <h3>Add New Timezone</h3>
+                    <div class="form-row">
+                        <div class="form-group select-wrapper">
+                            <label for="tz-select">Select Region/City</label>
+                            <select id="tz-select">
+                                <option value="America/New_York">New York (EST/EDT)</option>
+                                <option value="Europe/London">London (GMT/BST)</option>
+                                <option value="Europe/Paris">Paris (CET/CEST)</option>
+                                <option value="Asia/Tokyo">Tokyo (JST)</option>
+                                <option value="Asia/Dubai">Dubai (GST)</option>
+                                <option value="Asia/Kolkata">Mumbai/Kolkata (IST)</option>
+                                <option value="Asia/Singapore">Singapore (SGT)</option>
+                                <option value="Australia/Sydney">Sydney (AEST/AEDT)</option>
+                                <option value="America/Los_Angeles">Los Angeles (PST/PDT)</option>
+                                <option value="UTC">Coordinated Universal Time (UTC)</option>
+                            </select>
+                        </div>
+                        <div class="form-group input-wrapper">
+                            <label for="tz-label">Custom Display Name</label>
+                            <input type="text" id="tz-label" placeholder="e.g. Head Office, Tokyo Office">
+                        </div>
+                        <button class="primary-btn" id="add-tz-btn"><i class="fa-solid fa-plus"></i> Add City</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: Alarms -->
+            <section class="tab-panel" id="panel-alarm">
+                <div class="section-intro">
+                    <h2>Alarms</h2>
+                    <p>Set personalized alarms with custom labels and synthetic tones.</p>
+                </div>
+
+                <div class="alarms-grid-wrapper">
+                    <!-- Current Alarms -->
+                    <div class="alarms-list-panel glass-card">
+                        <h3>Scheduled Alarms</h3>
+                        <div class="alarms-list" id="alarms-container">
+                            <!-- Dynamic alarm rows go here -->
+                            <div class="empty-state" id="alarm-empty-state">
+                                <i class="fa-solid fa-bell-slash"></i>
+                                <p>No active alarms set</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Create Alarm Panel -->
+                    <div class="create-alarm-panel glass-card">
+                        <h3>New Alarm</h3>
+                        <div class="alarm-form">
+                            <div class="time-picker-custom">
+                                <input type="number" id="alarm-hour" min="1" max="12" value="07" class="picker-input">:
+                                <input type="number" id="alarm-minute" min="0" max="59" value="00" class="picker-input" placeholder="00">
+                                <select id="alarm-ampm" class="picker-select">
+                                    <option value="AM">AM</option>
+                                    <option value="PM">PM</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group mt-2">
+                                <label for="alarm-label">Label</label>
+                                <input type="text" id="alarm-label" placeholder="e.g. Wake up, Meeting" value="Wake Up">
+                            </div>
+
+                            <div class="form-group mt-2">
+                                <label>Repeat Days</label>
+                                <div class="day-selector">
+                                    <button class="day-select-btn" data-val="0">S</button>
+                                    <button class="day-select-btn" data-val="1">M</button>
+                                    <button class="day-select-btn" data-val="2">T</button>
+                                    <button class="day-select-btn" data-val="3">W</button>
+                                    <button class="day-select-btn" data-val="4">T</button>
+                                    <button class="day-select-btn" data-val="5">F</button>
+                                    <button class="day-select-btn" data-val="6">S</button>
+                                </div>
+                            </div>
+
+                            <button class="primary-btn w-full mt-4" id="save-alarm-btn"><i class="fa-solid fa-check"></i> Set Alarm</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: Stopwatch & Timer -->
+            <section class="tab-panel" id="panel-timer">
+                <div class="timer-tabs">
+                    <button class="timer-tab-btn active" data-subtab="stopwatch">Stopwatch</button>
+                    <button class="timer-tab-btn" data-subtab="countdown">Countdown</button>
+                </div>
+
+                <!-- SUB-TAB 1: Stopwatch -->
+                <div class="sub-tab-panel active" id="subpanel-stopwatch">
+                    <div class="stopwatch-display-wrapper">
+                        <!-- Precision Display -->
+                        <div class="stopwatch-display">
+                            <span id="sw-hours">00</span>:<span id="sw-minutes">00</span>:<span id="sw-seconds">00</span><span class="sw-ms" id="sw-ms">.00</span>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="control-row">
+                            <button class="control-btn accent-btn" id="sw-lap-btn" disabled><i class="fa-solid fa-flag"></i> Lap</button>
+                            <button class="control-btn primary-btn btn-lg" id="sw-start-btn"><i class="fa-solid fa-play"></i> Start</button>
+                            <button class="control-btn danger-btn" id="sw-reset-btn" disabled><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                        </div>
+                    </div>
+
+                    <!-- Laps Table -->
+                    <div class="laps-container glass-card">
+                        <h3>Laps</h3>
+                        <div class="laps-table-wrapper">
+                            <table class="laps-table">
+                               <thead>
+                                   <tr>
+                                       <th>Lap</th>
+                                       <th>Lap Time</th>
+                                       <th>Cumulative Time</th>
+                                   </tr>
+                               </thead>
+                               <tbody id="laps-tbody">
+                                   <!-- Dynamic laps will go here -->
+                                   <tr id="laps-empty-state">
+                                       <td colspan="3" class="text-center text-muted">No laps recorded yet</td>
+                                   </tr>
+                               </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 2: Countdown Timer -->
+                <div class="sub-tab-panel" id="subpanel-countdown">
+                    <div class="countdown-wrapper">
+                        <!-- Display / Form Toggle -->
+                        <div class="timer-setup-container" id="timer-setup">
+                            <div class="countdown-pickers">
+                                <div class="picker-col">
+                                    <label>Hours</label>
+                                    <input type="number" id="cd-hours" min="0" max="23" value="0">
+                                </div>
+                                <div class="picker-col">
+                                    <label>Minutes</label>
+                                    <input type="number" id="cd-minutes" min="0" max="59" value="10">
+                                </div>
+                                <div class="picker-col">
+                                    <label>Seconds</label>
+                                    <input type="number" id="cd-seconds" min="0" max="59" value="0">
+                                </div>
+                            </div>
+                            <button class="primary-btn btn-lg w-full mt-4" id="start-cd-btn">Start Timer</button>
+                        </div>
+
+                        <div class="timer-active-container hidden" id="timer-active">
+                            <!-- SVG circular progress bar -->
+                            <div class="timer-progress-circle">
+                                <svg class="ring-svg" viewBox="0 0 200 200">
+                                    <circle class="ring-bg" cx="100" cy="100" r="90" />
+                                    <circle class="ring-progress" id="timer-progress" cx="100" cy="100" r="90" />
+                                </svg>
+                                <div class="countdown-digits" id="cd-display">10:00</div>
+                            </div>
+                            
+                            <div class="control-row">
+                                <button class="control-btn primary-btn" id="cd-pause-btn"><i class="fa-solid fa-pause"></i> Pause</button>
+                                <button class="control-btn danger-btn" id="cd-cancel-btn"><i class="fa-solid fa-xmark"></i> Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: Settings -->
+            <section class="tab-panel" id="panel-settings">
+                <div class="section-intro">
+                    <h2>App Settings</h2>
+                    <p>Customize styles, preferences, and system parameters.</p>
+                </div>
+
+                <div class="settings-grid">
+                    <!-- Styling & Customization -->
+                    <div class="glass-card">
+                        <h3>Visual Style Themes</h3>
+                        <p class="section-desc">Select a color scheme to redefine the UI.</p>
+                        
+                        <div class="themes-selector">
+                            <div class="theme-card active" data-theme="cyberpunk">
+                                <div class="theme-preview cyberpunk-prev"></div>
+                                <span>Cyberpunk Neon</span>
+                            </div>
+                            <div class="theme-card" data-theme="aurora">
+                                <div class="theme-preview aurora-prev"></div>
+                                <span>Aurora Borealis</span>
+                            </div>
+                            <div class="theme-card" data-theme="sunset">
+                                <div class="theme-preview sunset-prev"></div>
+                                <span>Solar Sunset</span>
+                            </div>
+                            <div class="theme-card" data-theme="slate">
+                                <div class="theme-preview slate-prev"></div>
+                                <span>Midnight Slate</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <label>Clock Font Style</label>
+                            <div class="font-selector">
+                                <button class="font-select-btn active" data-font="orbitron">Futuristic (Orbitron)</button>
+                                <button class="font-select-btn" data-font="mono">Retro Terminal (Share Tech)</button>
+                                <button class="font-select-btn" data-font="sans">Clean Sans-Serif (Inter)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Controls -->
+                    <div class="glass-card">
+                        <h3>Time Display Toggles</h3>
+                        
+                        <div class="toggle-row">
+                            <div class="toggle-info">
+                                <h4>24-Hour Time Format</h4>
+                                <p>Display military standard time instead of AM/PM.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="toggle-24h">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-row">
+                            <div class="toggle-info">
+                                <h4>Show Seconds</h4>
+                                <p>Render the ticking seconds value on the main clock.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="toggle-seconds" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-row">
+                            <div class="toggle-info">
+                                <h4>Show Milliseconds</h4>
+                                <p>Render raw millisecond precision ticking.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="toggle-ms" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-row">
+                            <div class="toggle-info">
+                                <h4>Synthesized Clock Ticks</h4>
+                                <p>Play a soft audio click on every second transition.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="toggle-audio-ticks">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Alarm Firing Modal Overlay -->
+    <div class="alarm-overlay hidden" id="alarm-trigger-overlay">
+        <div class="alarm-alert-card">
+            <div class="alarm-bell-icon animated-ring"><i class="fa-solid fa-bell"></i></div>
+            <h1 class="alarm-trigger-label" id="alarm-trigger-label">ALARM!</h1>
+            <p class="alarm-trigger-time" id="alarm-trigger-time">07:00 AM</p>
+            <div class="alarm-trigger-actions">
+                <button class="primary-btn btn-lg" id="alarm-snooze-btn">Snooze (5m)</button>
+                <button class="danger-btn btn-lg" id="alarm-dismiss-btn">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
